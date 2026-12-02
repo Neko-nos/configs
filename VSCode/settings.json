@@ -4,13 +4,19 @@
     "[tex]": {
         // Allow completions while snippet completions are active.
         "editor.suggest.snippetsPreventQuickSuggestions": false,
-        "editor.tabSize": 2
+        "editor.tabSize": 2,
+        "editor.wordWrap": "on",
+        "editor.defaultFormatter": "James-Yu.latex-workshop",
+        "editor.formatOnSave": true
     },
 
     "[latex]": {
         // Allow completions while snippet completions are active.
         "editor.suggest.snippetsPreventQuickSuggestions": false,
-        "editor.tabSize": 2
+        "editor.tabSize": 2,
+        "editor.wordWrap": "on",
+        "editor.defaultFormatter": "James-Yu.latex-workshop",
+        "editor.formatOnSave": true
     },
 
     "[bibtex]": {
@@ -21,6 +27,9 @@
     // ---------- LaTeX Workshop ----------
 
     "latex-workshop.latex.outDir": "out",
+    "latex-workshop.bibtex-fields.sort.enabled": true,
+    "latex-workshop.formatting.latex": "tex-fmt",
+    "latex-workshop.synctex.afterBuild.enabled": true,
 
     // Build
     "latex-workshop.latex.recipes": [
