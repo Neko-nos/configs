@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795511157871,
+  "lastUpdate": 1796226851883,
   "repoUrl": "https://github.com/Neko-nos/configs",
   "entries": {
     "zsh startup benchmark": [
@@ -3239,6 +3239,42 @@ window.BENCHMARK_DATA = {
             "name": "zsh average startup time",
             "value": 59.361694,
             "range": "± 0.470632",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "158806384+Neko-nos@users.noreply.github.com",
+            "name": "Neko-nos",
+            "username": "Neko-nos"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4233da43808e3f9a456c76304f23678eb9944527",
+          "message": "Merge pull request #136 from Neko-nos/feat/latex-support\n\nFeat/latex support",
+          "timestamp": "2026-12-03T00:53:01+09:00",
+          "tree_id": "9fa8e5f4a50860ed289e2c21976ecd195b7fc3ce",
+          "url": "https://github.com/Neko-nos/configs/commit/4233da43808e3f9a456c76304f23678eb9944527"
+        },
+        "date": 1796226851558,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "zsh initial startup time",
+            "value": 151.96228,
+            "range": "± 313.115022",
+            "unit": "ms"
+          },
+          {
+            "name": "zsh average startup time",
+            "value": 82.544118,
+            "range": "± 0.66293",
             "unit": "ms"
           }
         ]
