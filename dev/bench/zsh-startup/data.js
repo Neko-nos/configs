@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796226851883,
+  "lastUpdate": 1796228052071,
   "repoUrl": "https://github.com/Neko-nos/configs",
   "entries": {
     "zsh startup benchmark": [
@@ -3275,6 +3275,42 @@ window.BENCHMARK_DATA = {
             "name": "zsh average startup time",
             "value": 82.544118,
             "range": "± 0.66293",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "158806384+Neko-nos@users.noreply.github.com",
+            "name": "Neko-nos",
+            "username": "Neko-nos"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5b0628cb6a07382ccabd0e4583895d958ef0f2b7",
+          "message": "Merge pull request #135 from Neko-nos/dependabot/github_actions/astral-sh/setup-uv-10.4.0\n\nchore(deps): bump astral-sh/setup-uv from 10.3.3 to 10.4.0",
+          "timestamp": "2026-12-03T01:12:24+09:00",
+          "tree_id": "888f64cf978f1d2e4e927b2bd628216e0bb98cb4",
+          "url": "https://github.com/Neko-nos/configs/commit/5b0628cb6a07382ccabd0e4583895d958ef0f2b7"
+        },
+        "date": 1796228051390,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "zsh initial startup time",
+            "value": 116.884084,
+            "range": "± 239.80072",
+            "unit": "ms"
+          },
+          {
+            "name": "zsh average startup time",
+            "value": 65.697046,
+            "range": "± 9.279073",
             "unit": "ms"
           }
         ]
