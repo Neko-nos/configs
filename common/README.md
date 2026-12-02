@@ -14,6 +14,7 @@ Shared configurations, scripts, and agent tooling used across platforms.
 | [git](./git) | Shared Git configuration and global ignore template. |
 | [hooks](./hooks) | Shared agent hooks, including the [turn-diff viewer](./hooks/turn-diff). |
 | [install](./install) | Cross-platform setup scripts invoked by the OS-specific installers. |
+| [latex](./latex) | LaTeX (`latexmk`) configuration (`.latexmkrc`) for LuaLaTeX. |
 | [screen](./screen) | GNU Screen configuration (`.screenrc`). |
 | [skills](./skills) | Shared agent skills, including [operate-tart-vm](./skills/operate-tart-vm/SKILL.md). |
 | [tmux](./tmux) | `tmux` configuration (`tmux.conf`) and SSH agent forwarding helper (`update-ssh-agent`). |

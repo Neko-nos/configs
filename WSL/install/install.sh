@@ -71,6 +71,11 @@ if __confirm 'Do you also want to set up Python configurations? [y/N]: '; then
     source "${common_install_dir}/python.sh"
 fi
 
+# LaTeX
+if __confirm 'Do you also want to set up LaTeX configurations? [y/N]: '; then
+    source "${common_install_dir}/latex.sh"
+fi
+
 # markdownlint
 if __confirm 'Do you also want to install markdownlint-cli2? [y/N]: '; then
     source "${install_script_dir}/markdownlint.sh"
