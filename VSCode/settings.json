@@ -66,8 +66,12 @@
     // ---------- Python ----------
 
     // Do not activate virtual environments immediately after opening a terminal.
+    // Keep both settings: python-envs.terminal.autoActivationType is machine-scoped
+    // (ignored from local User settings over Remote SSH), while
+    // python.terminal.activateEnvironment is resource-scoped and used as its fallback.
     // ref: https://code.visualstudio.com/docs/python/environments
     "python-envs.terminal.autoActivationType": "off",
+    "python.terminal.activateEnvironment": false,
 
     // Pylance consumes too much memory
     "python.analysis.languageServerMode": "light",
