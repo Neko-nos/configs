@@ -4,13 +4,19 @@
     "[tex]": {
         // Allow completions while snippet completions are active.
         "editor.suggest.snippetsPreventQuickSuggestions": false,
-        "editor.tabSize": 2
+        "editor.tabSize": 2,
+        "editor.wordWrap": "on",
+        "editor.defaultFormatter": "James-Yu.latex-workshop",
+        "editor.formatOnSave": true
     },
 
     "[latex]": {
         // Allow completions while snippet completions are active.
         "editor.suggest.snippetsPreventQuickSuggestions": false,
-        "editor.tabSize": 2
+        "editor.tabSize": 2,
+        "editor.wordWrap": "on",
+        "editor.defaultFormatter": "James-Yu.latex-workshop",
+        "editor.formatOnSave": true
     },
 
     "[bibtex]": {
@@ -21,6 +27,9 @@
     // ---------- LaTeX Workshop ----------
 
     "latex-workshop.latex.outDir": "out",
+    "latex-workshop.bibtex-fields.sort.enabled": true,
+    "latex-workshop.formatting.latex": "tex-fmt",
+    "latex-workshop.synctex.afterBuild.enabled": true,
 
     // Build
     "latex-workshop.latex.recipes": [
@@ -57,8 +66,12 @@
     // ---------- Python ----------
 
     // Do not activate virtual environments immediately after opening a terminal.
+    // Keep both settings: python-envs.terminal.autoActivationType is machine-scoped
+    // (ignored from local User settings over Remote SSH), while
+    // python.terminal.activateEnvironment is resource-scoped and used as its fallback.
     // ref: https://code.visualstudio.com/docs/python/environments
     "python-envs.terminal.autoActivationType": "off",
+    "python.terminal.activateEnvironment": false,
 
     // Pylance consumes too much memory
     "python.analysis.languageServerMode": "light",
