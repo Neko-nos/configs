@@ -422,3 +422,36 @@ if ((${+commands[agy]})); then
         fi
     }
 fi
+
+#######################################
+# Refresh the per-host SSH agent symlink and switch long-lived sessions to it.
+# Globals:
+#   HOME
+#   SSH_AUTH_SOCK
+#   SSH_CONNECTION
+#   TMUX
+#   UID
+#   VSCODE_IPC_HOOK_CLI
+# Arguments:
+#   None
+# Returns:
+#   0 always
+#######################################
+function __init_ssh_agent() {
+    emulate -L zsh
+    [[ -d "/run/user/${UID}" ]] || return 0
+
+    local stable_sock="/run/user/${UID}/ssh-agent-current"
+    local updater="${HOME}/configs/common/bin/update-ssh-agent"
+
+    if [[ -S "${SSH_AUTH_SOCK:-}" && "${SSH_AUTH_SOCK}" != "${stable_sock}" && -x "${updater}" ]]; then
+        # Run detached so shell startup does not block on SSH forwarding or print job notices.
+        ("${updater}" </dev/null >/dev/null 2>&1 &)
+    fi
+
+    if [[ -S "${stable_sock}" && -n "${TMUX:-}${VSCODE_IPC_HOOK_CLI:-}${SSH_CONNECTION:-}" ]]; then
+        export SSH_AUTH_SOCK="${stable_sock}"
+    fi
+}
+__init_ssh_agent
+unset -f __init_ssh_agent

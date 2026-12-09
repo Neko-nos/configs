@@ -16,6 +16,9 @@ source "${common_install_dir}/zsh.sh" WSL
 # Terminal multiplexers
 source "${common_install_dir}/mux.sh"
 
+# SSH agent forwarding
+source "${common_install_dir}/ssh_agent.sh"
+
 # Git
 if __confirm 'Do you also want to set up git configurations? [y/N]: '; then
     source "${common_install_dir}/git.sh"
