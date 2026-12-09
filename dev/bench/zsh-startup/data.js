@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796807160655,
+  "lastUpdate": 1796830838514,
   "repoUrl": "https://github.com/Neko-nos/configs",
   "entries": {
     "zsh startup benchmark": [
@@ -3347,6 +3347,42 @@ window.BENCHMARK_DATA = {
             "name": "zsh average startup time",
             "value": 73.510321,
             "range": "± 0.472498",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "158806384+Neko-nos@users.noreply.github.com",
+            "name": "Neko-nos",
+            "username": "Neko-nos"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9852ad01220c6709a65abba1e7525eafbc51e695",
+          "message": "Merge pull request #138 from Neko-nos/feat/ssh-agent-forwarding\n\nFeat/ssh agent forwarding",
+          "timestamp": "2026-12-10T00:36:28+09:00",
+          "tree_id": "5bbe33b814914d304fcaba0c007b15a3c6dd2391",
+          "url": "https://github.com/Neko-nos/configs/commit/9852ad01220c6709a65abba1e7525eafbc51e695"
+        },
+        "date": 1796830838193,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "zsh initial startup time",
+            "value": 135.516003,
+            "range": "± 286.047831",
+            "unit": "ms"
+          },
+          {
+            "name": "zsh average startup time",
+            "value": 71.594146,
+            "range": "± 0.923853",
             "unit": "ms"
           }
         ]
