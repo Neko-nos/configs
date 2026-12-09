@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796228052071,
+  "lastUpdate": 1796807160655,
   "repoUrl": "https://github.com/Neko-nos/configs",
   "entries": {
     "zsh startup benchmark": [
@@ -3311,6 +3311,42 @@ window.BENCHMARK_DATA = {
             "name": "zsh average startup time",
             "value": 65.697046,
             "range": "± 9.279073",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "158806384+Neko-nos@users.noreply.github.com",
+            "name": "Neko-nos",
+            "username": "Neko-nos"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "51b153a6683db371ef1b15e1e8e98430f64bfb66",
+          "message": "Merge pull request #137 from Neko-nos/feat/migrate-docker-to-colima\n\nFeat/migrate docker to colima",
+          "timestamp": "2026-12-09T18:04:48+09:00",
+          "tree_id": "540b8833d6ada014e062f1e4d79782aa6df93d46",
+          "url": "https://github.com/Neko-nos/configs/commit/51b153a6683db371ef1b15e1e8e98430f64bfb66"
+        },
+        "date": 1796807160250,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "zsh initial startup time",
+            "value": 126.804895,
+            "range": "± 238.027023",
+            "unit": "ms"
+          },
+          {
+            "name": "zsh average startup time",
+            "value": 73.510321,
+            "range": "± 0.472498",
             "unit": "ms"
           }
         ]
