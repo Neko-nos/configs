@@ -6,7 +6,7 @@ Shared configurations, scripts, and agent tooling used across platforms.
 
 | Directory | Purpose |
 | --- | --- |
-| [bin](./bin) | Shared helper executables, including `clipboard-copy` for cross-platform `tmux` clipboard copying. |
+| [bin](./bin) | Shared helper executables, including `clipboard-copy` for cross-platform `tmux` clipboard copying and `update-ssh-agent` for SSH agent forwarding on Linux. |
 | [claude](./claude) | Claude Code configuration (`settings.json`). |
 | [codex](./codex) | Codex CLI configuration, rules, and documentation — see [codex/README.md](./codex/README.md). |
 | [containers](./containers) | Dev container templates (`ubuntu` and `ubuntu-gpu`) for isolated Ubuntu environments. |
@@ -17,7 +17,7 @@ Shared configurations, scripts, and agent tooling used across platforms.
 | [latex](./latex) | LaTeX (`latexmk`) configuration (`.latexmkrc`) for LuaLaTeX. |
 | [screen](./screen) | GNU Screen configuration (`.screenrc`). |
 | [skills](./skills) | Shared agent skills, including [operate-tart-vm](./skills/operate-tart-vm/SKILL.md). |
-| [tmux](./tmux) | `tmux` configuration (`tmux.conf`) and SSH agent forwarding helper (`update-ssh-agent`). |
+| [tmux](./tmux) | `tmux` configuration (`tmux.conf`). |
 | [vms](./vms) | Packer templates and host configuration scripts for isolated VMs (such as the [macOS Tart VM](./vms/macos)). |
 | [zsh](./zsh) | Shared Zsh configuration, aliases, functions, history tools, and plugins — see [zsh/README.md](./zsh/README.md). |
 

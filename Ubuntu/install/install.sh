@@ -16,6 +16,9 @@ source "${common_install_dir}/zsh.sh" Ubuntu
 # Terminal multiplexers
 source "${common_install_dir}/mux.sh"
 
+# SSH agent forwarding
+source "${common_install_dir}/ssh_agent.sh"
+
 # Fonts
 if __confirm 'Do you also want to install MesloLGS NF? [y/N]: '; then
     source "${install_script_dir}/fonts.sh"
