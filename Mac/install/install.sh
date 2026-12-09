@@ -11,7 +11,7 @@ common_install_dir="${common_install_dir:A}"
 source "${install_script_dir}/brew.sh"
 
 # Docker
-if __confirm 'Do you also want to install Docker Desktop? [y/N]: '; then
+if __confirm 'Do you also want to set up Colima and Docker? [y/N]: '; then
     source "${install_script_dir}/docker.sh"
 fi
 
