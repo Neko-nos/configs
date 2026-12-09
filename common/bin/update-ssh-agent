@@ -18,7 +18,7 @@ function main() {
 
     # Shared home directories must not share agent links between servers.
     runtime_dir="/run/user/$(id -u)"
-    [[ -d "${runtime_dir}" && -S "${SSH_AUTH_SOCK}" ]] || return 0
+    [[ -d "${runtime_dir}" && -S "${SSH_AUTH_SOCK:-}" ]] || return 0
     [[ "${SSH_AUTH_SOCK}" != "${runtime_dir}/ssh-agent-current" ]] || return 0
 
     # A disconnected forwarding channel must not leave the hook waiting indefinitely.
