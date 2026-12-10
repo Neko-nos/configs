@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796830838514,
+  "lastUpdate": 1796889069992,
   "repoUrl": "https://github.com/Neko-nos/configs",
   "entries": {
     "zsh startup benchmark": [
@@ -3383,6 +3383,42 @@ window.BENCHMARK_DATA = {
             "name": "zsh average startup time",
             "value": 71.594146,
             "range": "± 0.923853",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "158806384+Neko-nos@users.noreply.github.com",
+            "name": "Neko-nos",
+            "username": "Neko-nos"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c45dbeb9b5d90a0bee98cea465c4cc4b9bf928f6",
+          "message": "Merge pull request #139 from Neko-nos/feat/configurable-slurm-shell\n\nFeat/configurable slurm shell",
+          "timestamp": "2026-12-10T16:50:03+09:00",
+          "tree_id": "415cd7e319119a1b9d84cb65165efc6af9f5861d",
+          "url": "https://github.com/Neko-nos/configs/commit/c45dbeb9b5d90a0bee98cea465c4cc4b9bf928f6"
+        },
+        "date": 1796889069728,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "zsh initial startup time",
+            "value": 149.035875,
+            "range": "± 316.569234",
+            "unit": "ms"
+          },
+          {
+            "name": "zsh average startup time",
+            "value": 78.536267,
+            "range": "± 0.462152",
             "unit": "ms"
           }
         ]
