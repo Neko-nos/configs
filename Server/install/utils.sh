@@ -24,27 +24,49 @@ function __confirm() {
 }
 
 #######################################
-# Select the interactive shell for this server.
+# Check whether Slurm client commands are available on this server.
 # Globals:
 #   None
 # Arguments:
 #   None
-# Outputs:
-#   Writes "bash" for Slurm-managed servers or "zsh" otherwise.
 # Returns:
-#   0 on success.
+#   0 if a Slurm command is found, 1 otherwise.
 #######################################
-function __select_server_shell() {
+function __is_slurm_server() {
     local slurm_command
 
     for slurm_command in sbatch scontrol sinfo squeue srun; do
         if command -v "${slurm_command}" >/dev/null 2>&1; then
-            printf "bash\n"
             return 0
         fi
     done
 
-    printf "zsh\n"
+    return 1
+}
+
+#######################################
+# Persist the interactive shell preference for Slurm servers.
+# Globals:
+#   HOME
+#   XDG_CONFIG_HOME
+# Arguments:
+#   Shell name ("bash" or "zsh").
+# Outputs:
+#   Writes an error message to stderr if the shell name is invalid.
+# Returns:
+#   0 on success, 1 if the shell name is invalid.
+#######################################
+function __set_slurm_shell() {
+    local shell_name="${1}"
+    local config_path="${XDG_CONFIG_HOME:-${HOME}/.config}/server/slurm-shell"
+
+    if [[ "${shell_name}" != "bash" && "${shell_name}" != "zsh" ]]; then
+        printf "Expected Slurm shell to be bash or zsh; received: %s\n" "${shell_name}" >&2
+        return 1
+    fi
+
+    mkdir -p "$(dirname "${config_path}")"
+    printf "%s\n" "${shell_name}" >"${config_path}"
 }
 
 #######################################

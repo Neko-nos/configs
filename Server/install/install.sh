@@ -9,7 +9,14 @@ common_install_dir="${repo_root}/common/install"
 # shellcheck source=/dev/null
 source "${script_dir}/utils.sh"
 
-server_shell="$(__select_server_shell)"
+server_shell="zsh"
+if __is_slurm_server; then
+    server_shell="bash"
+    if command -v zsh >/dev/null 2>&1 &&
+        __confirm "Slurm detected. Do you want to use zsh instead of bash? [y/N]: "; then
+        server_shell="zsh"
+    fi
+fi
 printf "Selected %s for this server.\n" "${server_shell}"
 
 bash "${script_dir}/spack.sh"

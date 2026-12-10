@@ -18,7 +18,15 @@
 
 ### Coding
 
+- Avoid global variables, except for compiled regex patterns.
+  - Regarding magic numbers, do not replace them with variables or global constants. Write a comment to tell readers the intent, not a variable name.
 - Keep the implementation as simple as possible within the specified scope, avoiding over-engineering.
+
+### Tests
+
+- Use actual modules instead of fakes or mocks. If a GPU is required, configure it to run exclusively in a GPU environment. Should an unavoidable situation arise where the use of fakes or mocks is strictly necessary, you must explicitly state this and its reason at the end of the turn.
+  - Avoid smoke tests as well
+- Create and use dummy data/placeholders for test cases instead of real data. Never include real data, even partially.
 
 ### Shell usage
 
@@ -178,3 +186,7 @@ Use `jaxtyping` for array/tensor type annotations. See <https://docs.kidger.site
 
 - use `shellcheck` as a linter for non-zsh scripts
 - No tests are required for shell scripts.
+
+## Machine learning Instructions
+
+- Do not use timestamps in job scripts/configs

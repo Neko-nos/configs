@@ -1,9 +1,19 @@
 # shellcheck shell=bash
 
-# VS Code opens interactive non-login shells, so select zsh here rather than in
-# .bash_profile, which is read only by login shells.
-if [[ $- == *i* ]]; then
-    slurm_managed=false
+#######################################
+# Switch interactive shells to Zsh unless Slurm is configured for Bash.
+# Globals:
+#   HOME
+#   SHELL
+#   XDG_CONFIG_HOME
+# Arguments:
+#   None
+#######################################
+function __select_interactive_shell() {
+    [[ $- == *i* ]] || return 0
+
+    local slurm_managed=false
+    local slurm_command
     for slurm_command in sbatch scontrol sinfo squeue srun; do
         if command -v "${slurm_command}" >/dev/null 2>&1; then
             slurm_managed=true
@@ -11,14 +21,23 @@ if [[ $- == *i* ]]; then
         fi
     done
 
-    if [[ "${slurm_managed}" == false ]] && command -v zsh >/dev/null 2>&1; then
+    local slurm_shell="bash"
+    local slurm_shell_config="${XDG_CONFIG_HOME:-${HOME}/.config}/server/slurm-shell"
+    if [[ "${slurm_managed}" == true && -r "${slurm_shell_config}" ]]; then
+        read -r slurm_shell <"${slurm_shell_config}" || true
+    fi
+
+    if [[ "${slurm_managed}" == false || "${slurm_shell}" == "zsh" ]] &&
+        command -v zsh >/dev/null 2>&1; then
+        # VS Code opens interactive non-login shells, so select zsh here rather than in
+        # .bash_profile, which is read only by login shells.
         SHELL="$(command -v zsh)"
         export SHELL
         exec "${SHELL}" -l
     fi
-
-    unset -v slurm_managed slurm_command
-fi
+}
+__select_interactive_shell
+unset -f __select_interactive_shell
 
 script_dir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 # shellcheck source=/dev/null
@@ -140,7 +159,7 @@ unset -v git_completion_path
 source "${script_dir}/aliases.sh"
 # shellcheck source=/dev/null
 source "${script_dir}/functions.sh"
-# shellcheck source=Server/extra_functions.sh
+# shellcheck source=/dev/null
 source "${script_dir}/../extra_functions.sh"
 # shellcheck source=/dev/null
 source "${script_dir}/prompt.sh"

@@ -1,7 +1,8 @@
 # Rootless Server Setup
 
 This setup is for Linux servers where you cannot get root privileges. It uses
-Zsh on ordinary servers and Bash on Slurm-managed login or head nodes.
+Zsh on ordinary servers and defaults to Bash on Slurm-managed login or head
+nodes.
 Tools that are not provided by the server are installed without root access.
 Spack manages command-line packages and their dependencies in isolated
 environments under `~/spack/var/spack/environments/<architecture>/server`.
@@ -17,6 +18,23 @@ Codex CLI, and Antigravity CLI:
 ```bash
 bash Server/install/install.sh
 ```
+
+### Slurm Shell
+
+Slurm login and head nodes use Bash by default. During installation on a Slurm
+node, [install.sh](./install/install.sh) asks whether to use Zsh instead.
+
+To switch an existing cluster's Slurm nodes to Zsh when Zsh is already set up
+in your home directory:
+
+```bash
+mkdir -p ~/.config/server
+echo zsh > ~/.config/server/slurm-shell
+```
+
+If Zsh has not been configured yet, run `bash Server/install/zsh.sh` on a Slurm
+node instead. To switch back to Bash, write `bash` to
+`~/.config/server/slurm-shell` (or remove the file) and open a new shell.
 
 ### Spack
 
