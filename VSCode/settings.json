@@ -20,7 +20,9 @@
     },
 
     "[bibtex]": {
-        "editor.tabSize": 2
+        "editor.tabSize": 2,
+        "editor.defaultFormatter": "James-Yu.latex-workshop",
+        "editor.formatOnSave": true
     },
 
 
