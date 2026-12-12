@@ -15,6 +15,10 @@ set -euo pipefail
 #   0 if rustup is available after installation, non-zero otherwise.
 #######################################
 function install_rustup() {
+    if [[ -d "${HOME}/.cargo/bin" && ":${PATH}:" != *":${HOME}/.cargo/bin:"* ]]; then
+        export PATH="${HOME}/.cargo/bin:${PATH}"
+    fi
+
     if command -v rustup >/dev/null 2>&1; then
         echo 'You have already installed rustup.'
         return 0

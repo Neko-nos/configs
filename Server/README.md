@@ -13,7 +13,7 @@ built against another server's CPU instruction set.
 
 Run [install.sh](./install/install.sh) to detect the server type, install and
 configure the selected shell, and optionally set up Git, GitHub SSH, nano,
-Codex CLI, and Antigravity CLI:
+Codex CLI, Antigravity CLI, and LaTeX:
 
 ```bash
 bash Server/install/install.sh

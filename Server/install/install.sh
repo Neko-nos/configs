@@ -45,4 +45,8 @@ if __confirm "Do you also want to set up Antigravity CLI and configurations? [y/
     zsh "${common_install_dir}/antigravity.sh"
 fi
 
+if __confirm "Do you also want to set up LaTeX tools and configurations? [y/N]: "; then
+    bash "${script_dir}/latex.sh"
+fi
+
 echo "Finished server configuration!"
